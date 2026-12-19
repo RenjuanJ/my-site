@@ -1,6 +1,59 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #ffffff;
+  --bg-sub: #fafbfc;
+  --elev: #ffffff;
+  --line: #e8eaed;
+  --fg: #0e1116;
+  --fg-2: #59616d;
+  --fg-3: #8b939f;
+  --acc: #2f6bf6;
+  --acc-soft: #eef3ff;
+  --ok: #12a150;
+}
+
+[data-theme="dark"] {
+  --bg: #0c0e12;
+  --bg-sub: #101318;
+  --elev: #12161c;
+  --line: #22272f;
+  --fg: #e7eaf0;
+  --fg-2: #98a1af;
+  --fg-3: #6b7481;
+  --acc: #7aa2ff;
+  --acc-soft: #16203a;
+  --ok: #39d353;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-sub: var(--bg-sub);
+  --color-elev: var(--elev);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-acc: var(--acc);
+  --color-acc-soft: var(--acc-soft);
+  --color-ok: var(--ok);
+}
+
 body {
   font-family: Inter, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: caret-blink 1.2s steps(1) infinite;
 }

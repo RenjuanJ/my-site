@@ -22,17 +22,25 @@ const navItems = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-white text-gray-900">
+  <body class="bg-bg text-fg">
     <!-- 导航栏 -->
-    <header class="sticky top-0 z-50 border-b border-gray-200 bg-white">
-      <div class="mx-auto flex h-16 w-[min(1080px,calc(100%-48px))] items-center gap-9">
+    <header class="relative sticky top-0 z-50 border-b border-line bg-bg">
+      <div class="mx-auto flex h-14 w-[calc(100%-40px)] items-center justify-between md:h-16 md:w-[min(1080px,calc(100%-48px))] md:justify-start md:gap-9">
         <!-- Logo -->
-        <a href="/" class="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-gray-900 no-underline">
+        <a href="/" class="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-fg no-underline">
           <span class="grid h-[22px] w-[22px] place-items-center rounded-md bg-gray-900 text-[11px] font-semibold text-white">
             R
           </span>
-          RenJuan<span class="font-normal text-gray-400">.top</span>
+          RenJuan<span class="hidden font-normal text-fg-3 sm:inline">.dev</span>
         </a>
 
         <!-- 菜单 -->
@@ -43,8 +51,8 @@ const navItems = [
               class:list={[
                 'border-b-[1.5px] pb-0.5 pt-0.5 text-[14px] tracking-normal no-underline outline-none transition-colors duration-150 focus:outline-none focus-visible:outline-none',
                 item.key === active
-                  ? 'border-blue-600 font-medium text-gray-900'
-                  : 'border-transparent font-normal text-gray-500 hover:text-gray-900',
+                  ? 'border-blue-600 font-medium text-fg'
+                  : 'border-transparent font-normal text-fg-2 hover:text-fg',
               ]}
             >
               {item.label}
@@ -56,7 +64,7 @@ const navItems = [
         <div class="ml-auto flex items-center gap-2.5">
           <!-- 搜索框：默认短，悬停/聚焦变长 -->
           <div
-            class="group inline-flex h-8 w-28 items-center gap-2 overflow-hidden rounded-lg border border-gray-200 bg-gray-50 px-2.5 text-xs text-gray-400 transition-[width,border-color] duration-300 ease-out hover:w-60 focus-within:w-60"
+            class="group hidden h-8 w-28 items-center gap-2 overflow-hidden rounded-lg border tborder-line bg-bg-sub px-2.5 text-xs text-fg-3 transition-[width,border-color] duration-300 ease-out hover:w-60 focus-within:w-60 md:inline-flex"
           >
             <svg
               width="13"
@@ -74,26 +82,61 @@ const navItems = [
             <input
               type="text"
               placeholder="搜索"
-              class="min-w-0 flex-1 bg-transparent text-xs text-gray-900 outline-none placeholder:text-gray-400 focus:outline-none focus:ring-0"
+              class="min-w-0 flex-1 bg-transparent text-xs text-fg outline-none placeholder:text-fg-3 focus:outline-none focus:ring-0"
             />
 
             <span
-              class="shrink-0 rounded border border-gray-200 bg-white px-1 py-px font-mono text-[10.5px] text-gray-400 opacity-100 transition-opacity duration-150 group-focus-within:opacity-0"
+              class="shrink-0 rounded border tborder-line bg-bg px-1 py-px font-mono text-[10.5px] text-fg-3 opacity-100 transition-opacity duration-150 group-focus-within:opacity-0"
             >
               ⌘K
             </span>
           </div>
+          <!-- 移动端搜索图标 -->
+          <button type="button" class="grid h-8 w-8 place-items-center rounded-lg text-fg-2 md:hidden">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="7" cy="7" r="4.5"></circle>
+              <path d="m10.5 10.5 3 3"></path>
+            </svg>
+          </button>
 
           <!-- 暗色切换占位按钮 -->
           <button
             type="button"
-            class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-gray-200 bg-white text-gray-600 hover:text-gray-900"
+            data-theme-toggle
+            class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border tborder-line bg-bg text-fg-2 hover:text-fg grid"
           >
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
               <path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"></path>
             </svg>
           </button>
+          <!-- 暗色切换汉堡按钮 -->
+           <button id="mobile-menu-btn" aria-expanded="false" type="button" class="grid h-8 w-8 place-items-center rounded-lg text-fg-2 md:hidden">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M2 4h12M2 8h12M2 12h12"></path>
+            </svg>
+          </button>
         </div>
+      </div>
+      <!-- 移动端下拉菜单 -->
+      <div
+        id="mobile-menu"
+        class="pointer-events-none absolute inset-x-0 top-full z-50 max-h-0 overflow-hidden border-b tborder-line bg-bg opacity-0 shadow-md transition-all duration-200 ease-out md:hidden"
+      >
+        <nav class="mx-auto flex w-[calc(100%-40px)] flex-col py-2">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'border-b border-gray-100 py-3 text-[14px] no-underline last:border-0',
+                item.key === active
+                  ? 'font-medium text-acc'
+                  : 'text-fg-2',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
 
@@ -102,15 +145,75 @@ const navItems = [
     </main>
 
     <!-- 页脚 -->
-    <footer class="relative z-10 border-t border-gray-200 bg-white py-9 text-xs text-gray-400">
-      <div class="mx-auto flex w-[min(1080px,calc(100%-48px))] items-center justify-between gap-4">
+    <footer class="relative z-10 border-t tborder-line bg-bg py-9 text-xs text-fg-3">
+      <div class="mx-auto flex w-[calc(100%-40px)] flex-col items-start gap-3 md:w-[min(1080px,calc(100%-48px))] md:flex-row md:items-center md:justify-between">
         <span>© 2026 仁鹃 · Built with Astro · 托管于 Cloudflare Pages</span>
         <div class="flex gap-5">
-          <a href="#" class="text-gray-600 no-underline hover:text-gray-900">GitHub</a>
-          <a href="#" class="text-gray-600 no-underline hover:text-gray-900">Email</a>
-          <a href="#" class="text-gray-600 no-underline hover:text-gray-900">RSS</a>
+          <a href="#" class="text-fg-2 no-underline hover:text-fg">GitHub</a>
+          <a href="#" class="text-fg-2 no-underline hover:text-fg">Email</a>
+          <a href="#" class="text-fg-2 no-underline hover:text-fg">RSS</a>
         </div>
       </div>
     </footer>
   </body>
+  <script>
+    // 移动端菜单展开/收起逻辑
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    if (btn && menu) {
+      const openMenu = () => {
+        menu.classList.remove('max-h-0', 'opacity-0', 'pointer-events-none');
+        menu.classList.add('max-h-60', 'opacity-100');
+        btn.setAttribute('aria-expanded', 'true');
+      };
+
+      const closeMenu = () => {
+        menu.classList.remove('max-h-60', 'opacity-100');
+        menu.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
+        btn.setAttribute('aria-expanded', 'false');
+      };
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        isOpen ? closeMenu() : openMenu();
+      });
+
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', (e) => {
+        const target = e.target as Node;
+        if (!menu.contains(target) && !btn.contains(target)) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+    }
+
+    // 主题切换逻辑
+    const toggles = document.querySelectorAll('[data-theme-toggle]');
+    const root = document.documentElement;
+
+    const sync = () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      toggles.forEach((btn) => btn.setAttribute('aria-pressed', String(isDark)));
+    };
+
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        sync();
+      });
+    });
+
+    sync();
+  </script>
 </html>

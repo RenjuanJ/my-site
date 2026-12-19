@@ -2,86 +2,274 @@
 import Layout from '@/layouts/Layout.astro';
 ---
 <Layout title="首页" active="home">
-  <section class="border-b border-gray-200 bg-white relative overflow-hidden">
+	<section class="border-b border-line bg-bg relative overflow-hidden">
+		<!-- 背景 -->
+		<!-- 右上角蓝色光晕 -->
+		<div
+			class="pointer-events-none absolute inset-0"
+			style="background: radial-gradient(720px 340px at 82% 8%, var(--acc-soft), transparent 68%);"
+		></div>
+		<!-- 左上角网格底纹（带径向遮罩渐隐） -->
+		<div
+			class="pointer-events-none absolute inset-0 opacity-70"
+			style="
+			background-image:
+				linear-gradient(var(--line) 1px, transparent 1px),
+				linear-gradient(90deg, var(--line) 1px, transparent 1px);
+			background-size: 36px 36px;
+			mask-image: radial-gradient(circle at 26% 0%, #000 0%, transparent 74%);
+			-webkit-mask-image: radial-gradient(circle at 26% 0%, #000 0%, transparent 74%);
+			"
+		></div>
+		<!-- 内容 -->
+		<div class="relative z-10 mx-auto flex w-[calc(100%-40px)] flex-col items-start gap-5 py-8 md:w-[min(1080px,calc(100%-48px))] md:flex-row md:items-center md:gap-11 md:py-24">
+			<div class="flex w-full items-center gap-4 md:w-auto md:flex-none md:gap-11">
+				<!-- 头像 -->
+				<div class="relative grid h-[72px] w-[72px] shrink-0 place-items-center rounded-full border border-line bg-acc-soft text-2xl font-semibold text-acc md:h-28 md:w-28 md:text-[34px]">
+					R
+					<span class="absolute bottom-1.5 right-1.5 h-3.5 w-3.5 rounded-full border-[3px] border-white bg-ok"></span>
+				</div>
 
-	<!-- 背景 -->
-	<!-- 右上角蓝色光晕 -->
-	<div
-		class="pointer-events-none absolute inset-0"
-		style="background: radial-gradient(720px 340px at 82% 8%, #eef3ff, transparent 68%);"
-	></div>
+				<!-- 文字 -->
+				<div>
+					<div class="hidden md:inline-flex mb-4 h-[26px] items-center gap-2 rounded-full border border-line bg-bg-sub px-2.5 text-xs text-fg-2">
+						<span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+						正在学习 Java 后端 · 第 4 个月
+					</div>
 
-	<!-- 左上角网格底纹（带径向遮罩渐隐） -->
-	<div
-		class="pointer-events-none absolute inset-0 opacity-70"
-		style="
-		background-image:
-			linear-gradient(#e8eaed 1px, transparent 1px),
-			linear-gradient(90deg, #e8eaed 1px, transparent 1px);
-		background-size: 36px 36px;
-		mask-image: radial-gradient(circle at 26% 0%, #000 0%, transparent 74%);
-		-webkit-mask-image: radial-gradient(circle at 26% 0%, #000 0%, transparent 74%);
-		"
-	></div>
-	<!-- 内容 -->
-    <div class="mx-auto flex w-[min(1080px,calc(100%-48px))] items-center gap-11 py-24 relative z-10">
+					<h1 class="mb-2.5 text-[30px] font-bold leading-[1.1] tracking-[-0.035em] text-fg md:mb-3 md:text-[44px]">
+						仁鹃
+					</h1>
 
-      <!-- 头像 -->
-      <div class="relative grid h-28 w-28 shrink-0 place-items-center rounded-full border border-gray-200 bg-blue-50 text-[34px] font-semibold text-blue-600">
-        R
-        <span class="absolute bottom-1.5 right-1.5 h-3.5 w-3.5 rounded-full border-[3px] border-white bg-green-500"></span>
-      </div>
+					<p class="mb-3 text-[13px] text-fg-2 md:mb-5 md:text-lg md:text-fg-2">
+						前端开发 · <span class="font-medium text-acc">正在学 Java 后端</span>
+					</p>
 
-      <!-- 文字 -->
-      <div>
-        <div class="mb-4 inline-flex h-[26px] items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-2.5 text-xs text-gray-600">
-          <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
-          正在学习 Java 后端 · 第 4 个月
-        </div>
+					<div class="flex items-center gap-[18px] text-[13.5px]">
+						<a href="#" class="inline-flex items-center gap-1.5 text-fg-2 no-underline hover:text-fg">
+							<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+								<path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+							</svg>
+							GitHub
+						</a>
+						<span class="h-3 w-px bg-gray-300"></span>
+						<a href="#" class="inline-flex items-center gap-1.5 text-fg-2 no-underline hover:text-fg">
+							<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+								<rect x="1.5" y="3" width="13" height="10" rx="1.5"></rect>
+								<path d="m2 4.2 6 4.3 6-4.3"></path>
+							</svg>
+							Email
+						</a>
+						<span class="h-3 w-px bg-gray-300"></span>
+						<a href="#" class="inline-flex items-center gap-1.5 text-fg-2 no-underline hover:text-fg">
+							<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+								<circle cx="3.2" cy="12.8" r="1.6"></circle>
+								<path d="M1.6 6.2v2.1c3.4 0 6.1 2.7 6.1 6.1h2.1c0-4.5-3.7-8.2-8.2-8.2Z" />
+								<path d="M1.6 1.9v2.1c5.7 0 10.3 4.6 10.3 10.3h2.1C14 7.2 8.4 1.9 1.6 1.9Z" />
+							</svg>
+							RSS
+						</a>
+					</div>
 
-        <h1 class="mb-3 text-[44px] font-bold leading-[1.1] tracking-[-0.035em] text-gray-900">
-          仁鹃
-        </h1>
+					<div class="mt-[18px] flex items-center gap-3 font-mono text-[11.5px] text-fg-3">
+						<span><b class="mr-0.5 font-medium text-fg">24</b>篇文章</span>
+						<span class="h-[3px] w-[3px] rounded-full bg-gray-300"></span>
+						<span><b class="mr-0.5 font-medium text-fg">23</b>篇文档</span>
+						<span class="h-[3px] w-[3px] rounded-full bg-gray-300"></span>
+						<span><b class="mr-0.5 font-medium text-fg">4</b>个项目</span>
+					</div>
+				</div>
+			</div>
+			<!-- 终端卡片 -->
+			<div class="w-full shrink-0 overflow-hidden rounded-[10px] border border-line bg-elev shadow-sm md:ml-auto md:w-[380px] md:rounded-xl">
+				<div class="flex h-8 items-center gap-1.5 border-b border-line bg-bg-sub px-3">
+					<span class="h-[7px] w-[7px] rounded-full bg-red-300"></span>
+					<span class="h-[7px] w-[7px] rounded-full bg-amber-300"></span>
+					<span class="h-[7px] w-[7px] rounded-full bg-green-300"></span>
+					<span class="ml-1.5 font-mono text-[10.5px] text-fg-3">~/renjuan — zsh</span>
+				</div>
+				<div class="px-4 pb-[18px] pt-4 font-mono text-[12.5px] leading-[1.95] text-gray-800">
+					<p class="text-fg"><span class="text-acc">$</span> whoami</p>
+					<p class="text-fg">仁鹃 · 前端开发</p>
+					<p class="text-fg-3"># 3 年 web前端，正在补 Java</p>
+					<p class="text-fg"><span class="text-acc">$</span> cat now.md</p>
+					<p class="text-fg">learning → Java · Spring Boot</p>
+					<p class="text-fg">shipping → blog-platform<span class="caret ml-1 inline-block h-[1.1em] w-[0.5em] translate-y-[2px] bg-acc"></span></p>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="border-b border-line bg-bg">
+		<div class="mx-auto w-[calc(100%-40px)] py-8 md:w-[min(1080px,calc(100%-48px))] md:py-[72px]">
+			<div class="mb-6 flex items-baseline gap-3">
+				<span class="font-mono text-xs text-acc/75">01</span>
+				<h2 class="text-xl font-semibold tracking-tight text-fg">关于我</h2>
+			</div>
 
-        <p class="mb-5 text-lg text-gray-600">
-          前端开发 · <span class="font-medium text-blue-600">正在学 Java 后端</span>
-        </p>
+			<p class="max-w-[720px] text-base leading-[1.85] text-fg-2">
+				我是仁鹃，一名前端工程师。日常用 TypeScript 写界面，最近在补 Java 后端 —— 从 Spring Boot 到数据库设计，边学边把过程写成文档。
+				这个站是我的<strong class="font-semibold text-fg">知识仓库</strong>：博客记录思考与踩坑，文档按主题沉淀可复用的笔记，项目展示前后端分离的完整实现。
+				目前专注两件事：把 CRUD 写对，把接口设计好。
+			</p>
+		</div>
+	</section>
+	<!-- 技术栈 -->
+	<section class="border-b border-line bg-bg">
+		<div class="mx-auto w-[calc(100%-40px)] py-8 md:w-[min(1080px,calc(100%-48px))] md:py-[72px]">
+			<div class="mb-6 flex items-baseline gap-3">
+				<span class="font-mono text-xs text-acc/75">02</span>
+				<h2 class="text-xl font-semibold tracking-tight text-fg">技能栈</h2>
+			</div>
+			<div class="rounded-xl border border-line bg-bg p-7 shadow-sm">
+				<div class="grid grid-cols-1 divide-y divide-gray-200 md:grid-cols-3 md:divide-x md:divide-y-0">
+					<!-- Frontend -->
+					<div class="py-4 md:px-7 md:py-0 md:pl-0">
+						<div class="mb-4 flex items-center gap-2">
+							<h3 class="font-mono text-xs uppercase tracking-wider text-fg-3">Frontend</h3>
+						</div>
+						<div class="flex flex-wrap gap-1.5">
+							{['TypeScript', 'Vue3', 'ECharts', 'Element Plus', 'Vite'].map((skill) => (
+							<span class="inline-flex h-[26px] items-center rounded-md border border-line bg-bg-sub px-2.5 font-mono text-xs text-fg-2">
+								{skill}
+							</span>
+							))}
+						</div>
+					</div>
 
-        <div class="flex items-center gap-[18px] text-[13.5px]">
-          <a href="#" class="inline-flex items-center gap-1.5 text-gray-600 no-underline hover:text-gray-900">GitHub</a>
-          <span class="h-3 w-px bg-gray-300"></span>
-          <a href="#" class="inline-flex items-center gap-1.5 text-gray-600 no-underline hover:text-gray-900">Email</a>
-          <span class="h-3 w-px bg-gray-300"></span>
-          <a href="#" class="inline-flex items-center gap-1.5 text-gray-600 no-underline hover:text-gray-900">RSS</a>
-        </div>
+					<!-- Backend -->
+					<div class="py-4 md:px-7 md:py-0">
+						<div class="mb-4 flex items-center gap-2">
+							<h3 class="font-mono text-xs uppercase tracking-wider text-fg-3">Backend</h3>
+							<span class="rounded bg-acc-soft px-1.5 py-0.5 font-mono text-[10px] text-acc">学习中</span>
+						</div>
+						<div class="flex flex-wrap gap-1.5">
+							{['Java', 'Spring Boot', 'MyBatis', 'MySQL', 'Redis'].map((skill) => (
+							<span class="inline-flex h-[26px] items-center rounded-md border border-dashed border-gray-300 bg-transparent px-2.5 font-mono text-xs text-fg-3">
+								{skill}
+							</span>
+							))}
+						</div>
+					</div>
+						<!-- Tools -->
+					<div class="py-4 md:px-7 md:py-0 md:pr-0">
+						<div class="mb-4 flex items-center gap-2">
+							<h3 class="font-mono text-xs uppercase tracking-wider text-fg-3">Tools</h3>
+						</div>
+						<div class="flex flex-wrap gap-1.5">
+							{['Git', 'Docker', 'npm', 'Postman', 'Cloudflare','Claude+DeepSeek4'].map((skill) => (
+							<span class="inline-flex h-[26px] items-center rounded-md border border-line bg-bg-sub px-2.5 font-mono text-xs text-fg-2">
+								{skill}
+							</span>
+							))}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+  <!-- 精选项目 -->
+	<section class="border-b border-line bg-bg">
+		<div class="mx-auto w-[calc(100%-40px)] py-8 md:w-[min(1080px,calc(100%-48px))] md:py-[72px]">
+			<div class="mb-6 flex items-baseline gap-3">
+			<span class="font-mono text-xs text-acc/75">03</span>
+			<h2 class="text-xl font-semibold tracking-tight text-fg">精选项目</h2>
+			<a href="/projects" class="ml-auto inline-flex items-center gap-1.5 text-sm text-fg-2 no-underline hover:text-acc">
+				全部项目 →
+			</a>
+			</div>
 
-        <div class="mt-[18px] flex items-center gap-3 font-mono text-[11.5px] text-gray-400">
-          <span><b class="mr-0.5 font-medium text-gray-900">24</b>篇文章</span>
-          <span class="h-[3px] w-[3px] rounded-full bg-gray-300"></span>
-          <span><b class="mr-0.5 font-medium text-gray-900">23</b>篇文档</span>
-          <span class="h-[3px] w-[3px] rounded-full bg-gray-300"></span>
-          <span><b class="mr-0.5 font-medium text-gray-900">4</b>个项目</span>
-        </div>
-      </div>
+			<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+			{[
+				{
+				mark: 'WEB',
+				full: '前后端分离',
+				title: 'blog 博客系统',
+				desc: 'Astro 静态前端 + Spring Boot 评论与订阅服务，静态与动态分离部署。',
+				tags: ['Astro', 'Spring Boot', 'MySQL'],
+				},
+				{
+				mark: 'API',
+				full: '前后端分离',
+				title: 'ticket 工单系统',
+				desc: '练习项目：JWT 鉴权、RBAC 权限模型与状态机流转，接口文档自动生成。',
+				tags: ['Vue 3', 'Spring Boot', 'Redis'],
+				},
+				{
+				mark: 'EDGE',
+				full: '前后端分离',
+				title: 'wall 留言墙',
+				desc: '跑在边缘上的小应用：Workers + D1，验证静态站点的轻量后端方案。',
+				tags: ['Workers', 'Hono', 'D1'],
+				},
+			].map((proj) => (
+				<a
+				href="/projects"
+				class="group relative flex flex-col rounded-xl border border-line bg-bg p-5 no-underline shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md"
+				>
+				<div class="mb-3.5 flex items-center gap-2.5">
+					<span class="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-lg border border-line bg-bg-sub font-mono text-[11px] font-medium text-fg-2 transition-colors group-hover:border-blue-600 group-hover:text-acc">
+					{proj.mark}
+					</span>
+					<span class="ml-auto rounded bg-acc-soft px-1.5 py-1 font-mono text-[10px] text-acc">
+					{proj.full}
+					</span>
+				</div>
 
-      <!-- 终端卡片 -->
-      <div class="ml-auto w-[380px] shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-        <div class="flex h-8 items-center gap-1.5 border-b border-gray-200 bg-gray-50 px-3">
-          <span class="h-[7px] w-[7px] rounded-full bg-gray-300"></span>
-          <span class="h-[7px] w-[7px] rounded-full bg-gray-300"></span>
-          <span class="h-[7px] w-[7px] rounded-full bg-gray-300"></span>
-          <span class="ml-1.5 font-mono text-[10.5px] text-gray-400">~/renjuan — zsh</span>
-        </div>
-        <div class="px-4 pb-[18px] pt-4 font-mono text-[12.5px] leading-[1.95] text-gray-800">
-          <p><span class="text-blue-600">$</span> whoami</p>
-          <p>仁鹃 · 前端开发</p>
-          <p class="text-gray-400"># 3 年 web前端，正在补 Java</p>
-          <p><span class="text-blue-600">$</span> cat now.md</p>
-          <p>learning → Java · Spring Boot</p>
-          <p>shipping → blog-platform</p>
-        </div>
-      </div>
+				<h3 class="mb-1.5 text-[15.5px] font-semibold tracking-tight text-fg">
+					{proj.title}
+				</h3>
+				<p class="mb-4 text-[13.5px] leading-relaxed text-fg-2">
+					{proj.desc}
+				</p>
 
-    </div>
-  </section>
+				<div class="mt-auto flex flex-wrap gap-1.5">
+					{proj.tags.map((tag) => (
+					<span class="inline-flex h-[23px] items-center rounded-md border border-line bg-bg-sub px-2 font-mono text-[11.5px] text-fg-2">
+						{tag}
+					</span>
+					))}
+				</div>
+
+				<div class="mt-3.5 border-t border-line pt-3 text-[12.5px] text-fg-3">
+					查看详情 →
+				</div>
+				</a>
+			))}
+			</div>
+		</div>
+	</section>
+	<!-- 最近文章 -->
+	<section class="bg-bg">
+		<div class="mx-auto w-[calc(100%-40px)] py-8 md:w-[min(1080px,calc(100%-48px))] md:py-[72px]">
+			<div class="mb-6 flex items-baseline gap-3">
+			<span class="font-mono text-xs text-acc/75">04</span>
+			<h2 class="text-xl font-semibold tracking-tight text-fg">最近文章</h2>
+			<a href="/blog" class="ml-auto inline-flex items-center gap-1.5 text-sm text-fg-2 no-underline hover:text-acc">
+				全部文章 →
+			</a>
+			</div>
+
+			<div class="border-t border-line">
+			{[
+				{ title: 'Spring Boot 自动配置到底做了什么', date: '2026-12-12' },
+				{ title: '从 useEffect 到 Server Components：我的心智模型', date: '2026-11-28' },
+				{ title: '用 Cloudflare Pages 部署 Astro 的完整流程', date: '2026-11-09' },
+				{ title: 'MyBatis-Plus 分页插件踩坑记录', date: '2026-10-21' },
+			].map((post) => (
+				<a
+				href="/blog"
+				class="group flex items-center gap-6 border-b border-line py-4 pl-0 no-underline transition-all duration-200 hover:pl-2.5"
+				>
+				<span class="text-[15.5px] tracking-tight text-fg transition-colors group-hover:text-acc">
+					{post.title}
+				</span>
+				<span class="ml-auto font-mono text-[12.5px] whitespace-nowrap text-fg-3">
+					{post.date}
+				</span>
+				<span class="hidden text-fg-3 opacity-60 group-hover:opacity-100 md:inline">→</span>
+				</a>
+			))}
+			</div>
+		</div>
+	</section>
 </Layout>
