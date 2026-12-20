@@ -1,0 +1,24 @@
+---
+import DetailView from '@/components/DetailView.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((doc) => ({
+    params: { slug: doc.id },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+---
+
+<DetailView
+  type="docs"
+  title={doc.data.title}
+  crumb={doc.data.category}
+  tags={doc.data.tags}
+  headings={headings}
+  content={Content}
+/>

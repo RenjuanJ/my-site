@@ -92,7 +92,7 @@ const navItems = [
             </span>
           </div>
           <!-- 移动端搜索图标 -->
-          <button type="button" class="grid h-8 w-8 place-items-center rounded-lg text-fg-2 md:hidden">
+          <button type="button"   class="grid h-8 w-8 place-items-center rounded-lg border border-line bg-bg-sub text-fg-2 hover:text-fg md:hidden">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
               <circle cx="7" cy="7" r="4.5"></circle>
               <path d="m10.5 10.5 3 3"></path>
@@ -103,14 +103,22 @@ const navItems = [
           <button
             type="button"
             data-theme-toggle
-            class="grid h-8 w-8 cursor-pointer place-items-center rounded-lg border tborder-line bg-bg text-fg-2 hover:text-fg grid"
+            aria-label="切换主题"
+            class="grid h-8 w-8 place-items-center rounded-lg border border-line bg-bg-sub text-fg-2 hover:text-fg"
           >
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+            <!-- 亮色显示月亮 -->
+            <svg class="block dark:hidden" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
               <path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z"></path>
+            </svg>
+
+            <!-- 暗色显示太阳 -->
+            <svg class="hidden dark:block" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+              <circle cx="8" cy="8" r="3"></circle>
+              <path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"></path>
             </svg>
           </button>
           <!-- 暗色切换汉堡按钮 -->
-           <button id="mobile-menu-btn" aria-expanded="false" type="button" class="grid h-8 w-8 place-items-center rounded-lg text-fg-2 md:hidden">
+           <button id="mobile-menu-btn" aria-expanded="false" type="button" class="grid h-8 w-8 place-items-center rounded-lg border border-line bg-bg-sub text-fg-2 hover:text-fg md:hidden">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
               <path d="M2 4h12M2 8h12M2 12h12"></path>
             </svg>

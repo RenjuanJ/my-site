@@ -1,0 +1,99 @@
+---
+import Layout from '@/layouts/Layout.astro';
+
+const projects = [
+  {
+    mark: 'WEB',
+    title: 'blog 博客系统',
+    full: '前后端分离',
+    desc: '静态博客前端 + 独立的评论与订阅服务。前端构建期生成页面，后端只处理动态数据，两边独立部署、独立回滚。',
+    tags: ['Astro', 'TypeScript', 'Spring Boot', 'MySQL'],
+    links: ['前端仓库 ↗', '后端仓库 ↗', 'Demo ↗'],
+  },
+  {
+    mark: 'API',
+    title: 'ticket 工单系统',
+    full: '前后端分离',
+    desc: '练习后端主线的项目：JWT 鉴权、RBAC 权限模型、工单状态机与操作日志。前端只做界面，所有规则在后端。',
+    tags: ['Vue 3', 'Pinia', 'Spring Boot', 'Redis'],
+    links: ['前端仓库 ↗', '后端仓库 ↗', 'Demo ↗'],
+  },
+  {
+    mark: 'EDGE',
+    title: 'wall 留言墙',
+    full: '前后端分离',
+    desc: '验证“静态站也能有轻量后端”：Workers 处理写入，D1 存数据，前端仍是纯静态页面。',
+    tags: ['Workers', 'Hono', 'D1', 'Vue 3'],
+    links: ['前端仓库 ↗', '后端仓库 ↗', 'Demo ↗'],
+  },
+  {
+    mark: 'CLI',
+    title: 'md 笔记工具',
+    full: '',
+    desc: '本地 Markdown 批处理脚本：统一标题层级、生成目录、检查失效链接。用 Node 写的小工具，不涉及后端。',
+    tags: ['Node', 'remark', 'CLI'],
+    links: ['仓库 ↗', '使用说明 ↗'],
+  },
+];
+---
+
+<Layout title="项目" active="projects">
+  <div class="mx-auto w-[calc(100%-40px)] pb-14 md:w-[min(1080px,calc(100%-48px))] md:pb-20">
+    <!-- 页头 -->
+    <div class="pt-8 md:pt-16">
+      <h1 class="mb-2.5 text-[28px] font-bold tracking-[-0.03em] text-fg md:mb-3 md:text-[40px]">
+        项目
+      </h1>
+      <p class="text-[13.5px] text-fg-2 md:text-[14.5px]">
+        从前端到后端的最小可运行系统。每个项目都拆成两个仓库，接口约定先行。
+      </p>
+      <p class="mt-2.5 font-mono text-[11.5px] text-fg-3 md:mt-3 md:text-[12.5px]">
+        // 4 projects · 3 前后端分离
+      </p>
+    </div>
+
+    <!-- 项目网格 -->
+    <div class="grid grid-cols-1 gap-3 pt-5 md:grid-cols-2 md:gap-5 md:pt-6">
+      {projects.map((proj) => (
+        <a
+          href="#"
+          class="group flex flex-col rounded-[10px] border border-line bg-elev p-[18px] no-underline shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-2 hover:shadow-md md:rounded-xl md:px-[26px] md:py-6"
+        >
+          <div class="mb-3 flex items-center gap-2.5 md:mb-3.5">
+            <span class="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-lg border border-line bg-bg-sub font-mono text-[11px] font-medium text-fg-2 transition-colors group-hover:border-acc group-hover:text-acc">
+              {proj.mark}
+            </span>
+            <h3 class="text-[15.5px] font-semibold tracking-[-0.015em] text-fg md:text-[17px]">
+              {proj.title}
+            </h3>
+            {proj.full && (
+              <span class="ml-auto rounded bg-acc-soft px-1.5 py-1 font-mono text-[10px] text-acc">
+                {proj.full}
+              </span>
+            )}
+          </div>
+
+          <p class="mb-3.5 text-[13px] leading-relaxed text-fg-2 md:mb-4 md:text-[13.5px]">
+            {proj.desc}
+          </p>
+
+          <div class="mb-4 flex flex-wrap gap-1.5 md:mb-5">
+            {proj.tags.map((tag) => (
+              <span class="inline-flex h-[23px] items-center rounded-md border border-line bg-bg-sub px-2 font-mono text-[11.5px] text-fg-2">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div class="mt-auto flex flex-wrap gap-1.5 border-t border-line pt-3.5 md:gap-2 md:pt-4">
+            {proj.links.map((link) => (
+              <span class="inline-flex items-center gap-1 rounded-md border border-line bg-bg-sub px-2 py-1 text-[11.5px] text-fg-2 transition-colors group-hover:border-acc group-hover:text-acc md:px-2.5 md:text-[12.5px]">
+                {link}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

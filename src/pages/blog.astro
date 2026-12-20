@@ -1,0 +1,124 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const posts = allPosts
+  .sort((a, b) => +new Date(b.data.date) - +new Date(a.data.date))
+  .map((post) => ({
+    slug: post.id,
+    date: post.data.date.toISOString().slice(0, 10),
+    title: post.data.title,
+    desc: post.data.description,
+    tags: post.data.tags ?? [],
+  }));
+---
+
+<Layout title="博客" active="blog">
+  <div class="mx-auto w-[calc(100%-40px)] pb-16 md:w-[min(1080px,calc(100%-48px))]">
+    <!-- 页头 -->
+    <div class="pt-8 md:pt-16">
+      <h1 class="mb-2.5 text-[28px] font-bold tracking-[-0.03em] text-fg md:mb-3 md:text-[40px]">
+        博客
+      </h1>
+      <p class="text-[13.5px] text-fg-2 md:text-[14.5px]">
+        记录学习过程中的思考、踩坑与复盘，按发布时间倒序。
+      </p>
+      <p class="mt-3 font-mono text-[11.5px] text-fg-3 md:text-[12.5px]">
+        // 
+        <span>{posts.length}</span>
+        posts · 最近更新 2026-12-12
+      </p>
+    </div>
+
+    <!-- 筛选栏 -->
+    <div class="flex items-center gap-2 overflow-x-auto border-b border-line py-5 md:flex-wrap md:gap-2 md:py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {['all', 'Java', 'SpringBoot', '前端', '项目复盘'].map((tag) => (
+            <button
+            data-filter={tag}
+            class:list={[
+                'filter-btn inline-flex h-7 shrink-0 items-center gap-1 rounded-md px-2.5 text-xs md:h-8 md:px-3',
+                tag === 'all'
+                ? 'bg-acc-soft text-acc'
+                : 'border border-line bg-bg-sub text-fg-2',
+            ]}
+            >
+            <span class="opacity-60">#</span>{tag === 'all' ? '全部' : tag}
+            </button>
+        ))}
+        <span id="post-count" class="ml-auto hidden font-mono text-[11.5px] text-fg-3 md:inline">{posts.length} / {posts.length}</span>
+    </div>
+
+    <!-- 列表 -->
+    <ul class="list-none p-0">
+      {posts.map((post) => (
+        <a href={`/blog/${post.slug}`} class="mb-1.5 block text-[15px] font-semibold leading-snug tracking-[-0.01em] text-fg no-underline hover:text-acc md:text-[17px]">
+          <li data-tags={post.tags.join(',')} class="grid grid-cols-1 gap-1.5 border-b border-line py-4 md:grid-cols-[104px_minmax(0,1fr)_18px] md:gap-7 md:py-6">
+            <div class="hidden font-mono leading-[1.9] text-fg-3 md:block md:pt-0.5 md:text-[12.5px]">
+              {post.date}
+            </div>
+            <div>
+              <h3 class="mb-1.5 text-[15px] font-semibold tracking-[-0.01em] text-fg md:text-[17px]">
+                {post.title}
+              </h3>
+              <p class="mb-2 text-[13px] leading-relaxed text-fg-2 md:mb-3 md:text-sm">
+                {post.desc}
+              </p>
+              <div class="flex gap-3 hidden md:block">
+                {post.tags.map((tag) => (
+                  <span class="font-mono text-[11.5px] text-acc md:text-xs">#{tag}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 md:hidden">
+              <div class="font-mono text-[11.5px] text-fg-3 md:col-start-1 md:row-start-1 md:pt-0.5 md:text-[12.5px]">
+                  {post.date}
+              </div>
+              <div class="flex gap-2.5 md:col-start-2 md:gap-3">
+                  {post.tags.map((tag) => (
+                      <span class="font-mono text-[11.5px] text-acc md:text-xs">#{tag}</span>
+                  ))}
+              </div>
+            </div>
+
+            <span class="hidden self-center text-fg-3 opacity-50 md:inline">→</span>
+          </li>
+        </a>
+      ))}
+    </ul>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const posts = document.querySelectorAll<HTMLLIElement>('[data-tags]');
+    const count = document.getElementById('post-count');
+
+    const setActive = (btn: HTMLButtonElement, active: boolean) => {
+        if (active) {
+        btn.classList.remove('border', 'border-line', 'bg-bg-sub', 'text-fg-2');
+        btn.classList.add('bg-acc-soft', 'text-acc');
+        } else {
+        btn.classList.remove('bg-acc-soft', 'text-acc');
+        btn.classList.add('border', 'border-line', 'bg-bg-sub', 'text-fg-2');
+        }
+    };
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        buttons.forEach((b) => setActive(b, b === btn));
+
+        let visible = 0;
+        posts.forEach((post) => {
+            const tags = post.dataset.tags?.split(',') ?? [];
+            const show = filter === 'all' || tags.includes(filter!);
+            post.classList.toggle('hidden', !show);
+            if (show) visible++;
+        });
+
+        if (count) count.textContent = `${visible} / ${posts.length}`;
+        });
+    });
+    </script>
+</Layout>

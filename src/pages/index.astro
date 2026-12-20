@@ -1,5 +1,18 @@
 --- 
 import Layout from '@/layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog');
+const posts = allPosts
+  .sort((a, b) => +new Date(b.data.date) - +new Date(a.data.date))
+  .map((post) => ({
+    slug: post.id,
+    date: post.data.date.toISOString().slice(0, 10),
+    title: post.data.title,
+    desc: post.data.description,
+    tags: post.data.tags ?? [],
+  }));
+
 ---
 <Layout title="首页" active="home">
 	<section class="border-b border-line bg-bg relative overflow-hidden">
@@ -250,23 +263,18 @@ import Layout from '@/layouts/Layout.astro';
 			</div>
 
 			<div class="border-t border-line">
-			{[
-				{ title: 'Spring Boot 自动配置到底做了什么', date: '2026-12-12' },
-				{ title: '从 useEffect 到 Server Components：我的心智模型', date: '2026-11-28' },
-				{ title: '用 Cloudflare Pages 部署 Astro 的完整流程', date: '2026-11-09' },
-				{ title: 'MyBatis-Plus 分页插件踩坑记录', date: '2026-10-21' },
-			].map((post) => (
+			{posts.map((post) => (
 				<a
-				href="/blog"
-				class="group flex items-center gap-6 border-b border-line py-4 pl-0 no-underline transition-all duration-200 hover:pl-2.5"
+					href={`/blog/${post.slug}`}
+					class="group flex items-center gap-6 border-b border-line py-4 pl-0 no-underline transition-all duration-200 hover:pl-2.5"
 				>
-				<span class="text-[15.5px] tracking-tight text-fg transition-colors group-hover:text-acc">
-					{post.title}
-				</span>
-				<span class="ml-auto font-mono text-[12.5px] whitespace-nowrap text-fg-3">
-					{post.date}
-				</span>
-				<span class="hidden text-fg-3 opacity-60 group-hover:opacity-100 md:inline">→</span>
+					<span class="text-[15.5px] tracking-tight text-fg transition-colors group-hover:text-acc">
+						{post.title}
+					</span>
+					<span class="ml-auto font-mono text-[12.5px] whitespace-nowrap text-fg-3">
+						{post.date}
+					</span>
+					<span class="hidden text-fg-3 opacity-60 group-hover:opacity-100 md:inline">→</span>
 				</a>
 			))}
 			</div>
