@@ -19,7 +19,7 @@ export const collections = {
   docs: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/docs' }),
     schema: sharedSchema.extend({
-      category: z.string().default('文档'),
+      category: z.enum(['web前端', 'Java后端', '数据库', 'tools']).default('Java后端'),
     }),
   }),
 };

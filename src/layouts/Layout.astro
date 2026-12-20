@@ -14,14 +14,26 @@ const navItems = [
   { key: 'docs', label: '文档', href: '/docs' },
   { key: 'projects', label: '项目', href: '/projects' },
 ];
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      'pagefind-modal': any;
+      'pagefind-modal-trigger': any;
+    }
+  }
+}
 ---
 
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="/public/logo.png" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{title}</title>
+    <title>{title} · RenJuan.top</title>
+    <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet" />
+    <script src="/pagefind/pagefind-component-ui.js" type="module"></script>
     <script is:inline>
       (() => {
         const t = localStorage.getItem('theme');
@@ -33,14 +45,14 @@ const navItems = [
   </head>
   <body class="bg-bg text-fg">
     <!-- 导航栏 -->
-    <header class="relative sticky top-0 z-50 border-b border-line bg-bg">
+    <header class="relative sticky top-0 z-50 border-b border-line bg-bg" data-pagefind-ignore>
       <div class="mx-auto flex h-14 w-[calc(100%-40px)] items-center justify-between md:h-16 md:w-[min(1080px,calc(100%-48px))] md:justify-start md:gap-9">
         <!-- Logo -->
         <a href="/" class="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-fg no-underline">
           <span class="grid h-[22px] w-[22px] place-items-center rounded-md bg-gray-900 text-[11px] font-semibold text-white">
             R
           </span>
-          RenJuan<span class="hidden font-normal text-fg-3 sm:inline">.dev</span>
+          RenJuan<span class="hidden font-normal text-fg-3 sm:inline">.top</span>
         </a>
 
         <!-- 菜单 -->
@@ -64,6 +76,7 @@ const navItems = [
         <div class="ml-auto flex items-center gap-2.5">
           <!-- 搜索框：默认短，悬停/聚焦变长 -->
           <div
+            data-search-open
             class="group hidden h-8 w-28 items-center gap-2 overflow-hidden rounded-lg border tborder-line bg-bg-sub px-2.5 text-xs text-fg-3 transition-[width,border-color] duration-300 ease-out hover:w-60 focus-within:w-60 md:inline-flex"
           >
             <svg
@@ -92,7 +105,7 @@ const navItems = [
             </span>
           </div>
           <!-- 移动端搜索图标 -->
-          <button type="button"   class="grid h-8 w-8 place-items-center rounded-lg border border-line bg-bg-sub text-fg-2 hover:text-fg md:hidden">
+          <button type="button" data-search-open class="grid h-8 w-8 place-items-center rounded-lg border border-line bg-bg-sub text-fg-2 hover:text-fg md:hidden">
             <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
               <circle cx="7" cy="7" r="4.5"></circle>
               <path d="m10.5 10.5 3 3"></path>
@@ -153,75 +166,145 @@ const navItems = [
     </main>
 
     <!-- 页脚 -->
-    <footer class="relative z-10 border-t tborder-line bg-bg py-9 text-xs text-fg-3">
+    <footer class="relative z-10 border-t tborder-line bg-bg py-9 text-xs text-fg-3" data-pagefind-ignore>
       <div class="mx-auto flex w-[calc(100%-40px)] flex-col items-start gap-3 md:w-[min(1080px,calc(100%-48px))] md:flex-row md:items-center md:justify-between">
-        <span>© 2026 仁鹃 · Built with Astro · 托管于 Cloudflare Pages</span>
+        <span>© 2026 仁鹃 · Built with Astro · 托管于 Cloudflare Woerkers</span>
         <div class="flex gap-5">
-          <a href="#" class="text-fg-2 no-underline hover:text-fg">GitHub</a>
-          <a href="#" class="text-fg-2 no-underline hover:text-fg">Email</a>
+          <a href="https://github.com/RenjuanJ" target="_blank" rel="noreferrer" class="text-fg-2 no-underline hover:text-fg">GitHub</a>
+          <a href="mailto:hi@renjuan.top" class="text-fg-2 no-underline hover:text-fg">Email</a>
           <a href="#" class="text-fg-2 no-underline hover:text-fg">RSS</a>
         </div>
       </div>
     </footer>
-  </body>
-  <script>
-    // 移动端菜单展开/收起逻辑
-    const btn = document.getElementById('mobile-menu-btn');
-    const menu = document.getElementById('mobile-menu');
+    <pagefind-modal></pagefind-modal>
+    <script>
+      // 移动端菜单展开/收起逻辑
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
 
-    if (btn && menu) {
-      const openMenu = () => {
-        menu.classList.remove('max-h-0', 'opacity-0', 'pointer-events-none');
-        menu.classList.add('max-h-60', 'opacity-100');
-        btn.setAttribute('aria-expanded', 'true');
+      if (btn && menu) {
+        const openMenu = () => {
+          menu.classList.remove('max-h-0', 'opacity-0', 'pointer-events-none');
+          menu.classList.add('max-h-60', 'opacity-100');
+          btn.setAttribute('aria-expanded', 'true');
+        };
+
+        const closeMenu = () => {
+          menu.classList.remove('max-h-60', 'opacity-100');
+          menu.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
+          btn.setAttribute('aria-expanded', 'false');
+        };
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = btn.getAttribute('aria-expanded') === 'true';
+          isOpen ? closeMenu() : openMenu();
+        });
+
+        menu.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', closeMenu);
+        });
+
+        document.addEventListener('click', (e) => {
+          const target = e.target as Node;
+          if (!menu.contains(target) && !btn.contains(target)) {
+            closeMenu();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeMenu();
+        });
+      }
+
+      // 主题切换逻辑
+      const toggles = document.querySelectorAll('[data-theme-toggle]');
+      const root = document.documentElement;
+
+      const sync = () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        toggles.forEach((btn) => btn.setAttribute('aria-pressed', String(isDark)));
       };
 
-      const closeMenu = () => {
-        menu.classList.remove('max-h-60', 'opacity-100');
-        menu.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
-        btn.setAttribute('aria-expanded', 'false');
+      toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+          sync();
+        });
+      });
+
+      // 打开 Pagefind 搜索弹窗
+      const getDialog = () => document.querySelector<HTMLDialogElement>('pagefind-modal dialog');
+
+      const openSearch = () => {
+        const dialog = getDialog();
+        if (!dialog) return;
+
+        // 如果已经开着，先关再开避免状态残留
+        if (dialog.open) dialog.close();
+        dialog.showModal();
       };
 
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = btn.getAttribute('aria-expanded') === 'true';
-        isOpen ? closeMenu() : openMenu();
-      });
+      const closeSearch = () => {
+        const dialog = getDialog();
+        if (dialog?.open) dialog.close();
+      };
 
-      menu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', closeMenu);
-      });
-
-      document.addEventListener('click', (e) => {
-        const target = e.target as Node;
-        if (!menu.contains(target) && !btn.contains(target)) {
-          closeMenu();
-        }
+      document.querySelectorAll('[data-search-open]').forEach((el) => {
+        el.addEventListener('click', openSearch);
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMenu();
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openSearch();
+        }
+        if (e.key === 'Escape') {
+          closeSearch();
+        }
       });
-    }
 
-    // 主题切换逻辑
-    const toggles = document.querySelectorAll('[data-theme-toggle]');
-    const root = document.documentElement;
+      // 兜底：点遮罩关闭、点任何关闭按钮关闭
+      document.addEventListener('click', (e) => {
+        const dialog = getDialog();
+        if (!dialog?.open) return;
 
-    const sync = () => {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      toggles.forEach((btn) => btn.setAttribute('aria-pressed', String(isDark)));
-    };
+        const target = e.target as Element;
 
-    toggles.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        sync();
+        // 点 dialog 本身（遮罩区域）
+        if (target === dialog) {
+          closeSearch();
+          return;
+        }
+
+        // 点内部的关闭按钮（根据 aria-label/text/close 类名）
+        const btn = target.closest('button');
+        if (btn) {
+          const text = (btn.getAttribute('aria-label') || btn.textContent || '').toLowerCase();
+          if (text.includes('close') || text.includes('关闭') || btn.classList.contains('pf-close')) {
+            closeSearch();
+          }
+        }
       });
-    });
+      // esc 关闭搜索弹窗
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key === 'Escape') {
+            const dialog = document.querySelector<HTMLDialogElement>('pagefind-modal dialog');
+            if (dialog?.open) {
+              dialog.close();
+              e.preventDefault();
+            }
+          }
+        },
+        true
+      );
 
-    sync();
-  </script>
+      sync();
+
+    </script>
+  </body>
 </html>

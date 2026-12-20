@@ -162,3 +162,23 @@ body {
     font-size: 11.5px;
   }
 }
+pagefind-modal {
+  --pf-text: var(--fg);
+  --pf-text-secondary: var(--fg-2);
+  --pf-text-muted: var(--fg-3);
+  --pf-background: var(--bg);
+  --pf-border: var(--line);
+  --pf-hover: var(--bg-sub);
+  --pf-mark: var(--acc);
+  --pf-border-radius: 8px;
+}
+
+[data-theme="dark"] pagefind-modal {
+  --pf-text: var(--fg);
+  --pf-text-secondary: var(--fg-2);
+  --pf-text-muted: var(--fg-3);
+  --pf-background: var(--elev);
+  --pf-border: var(--line);
+  --pf-hover: var(--bg-sub);
+  --pf-mark: var(--acc);
+}
