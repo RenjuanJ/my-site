@@ -1,0 +1,208 @@
+---
+import Layout from '@/layouts/Layout.astro';
+---
+
+<Layout title="留言" active="wall">
+  <div class="mx-auto w-[calc(100%-40px)] pb-14 md:w-[min(1080px,calc(100%-48px))] md:pb-20">
+    <!-- 页头 -->
+    <div class="pt-8 md:pt-16">
+      <div class="mb-2.5 font-mono text-[11.5px] tracking-[0.08em] text-acc">WALL · ANONYMOUS</div>
+      <h1 class="mb-2 text-[28px] font-bold tracking-[-0.03em] text-fg md:mb-3 md:text-[40px]">
+        留言墙
+      </h1>
+      <p class="text-[13.5px] text-fg-2 md:text-[14.5px]">
+        匿名留言，无需登录。提交前会经过人机验证与基础内容过滤。
+      </p>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-5 md:mt-8">
+      <!-- 左：表单 + 列表 -->
+      <div>
+        <form id="wallForm" class="rounded-xl border border-line bg-elev p-4 shadow-sm md:p-5">
+          <div class="mb-3.5 flex items-center gap-2.5">
+            <h2 class="m-0 text-[15px] font-semibold text-fg">写一条留言</h2>
+            <span class="rounded-full border border-line bg-bg-sub px-2 py-0.5 font-mono text-[11px] text-fg-3">匿名</span>
+          </div>
+
+          <div class="mb-3.5 flex flex-col gap-2">
+            <label for="wall-name" class="text-[12.5px] text-fg-2">昵称（可选）</label>
+            <input
+              id="wall-name"
+              name="author"
+              maxlength="24"
+              placeholder="不填则显示“匿名访客”"
+              class="h-10 w-full rounded-lg border border-line bg-bg-sub px-3 text-sm text-fg outline-none transition-colors placeholder:text-fg-3 focus:border-acc focus:shadow-[0_0_0_3px_var(--acc-soft)]"
+            />
+          </div>
+
+          <div class="mb-3.5 flex flex-col gap-2">
+            <label for="wall-content" class="text-[12.5px] text-fg-2">内容</label>
+            <textarea
+              id="wall-content"
+              name="content"
+              maxlength="500"
+              placeholder="说点什么……（1–500 字）"
+              class="min-h-[110px] w-full resize-y rounded-lg border border-line bg-bg-sub px-3 py-2.5 text-sm leading-relaxed text-fg outline-none transition-colors placeholder:text-fg-3 focus:border-acc focus:shadow-[0_0_0_3px_var(--acc-soft)]"
+            ></textarea>
+          </div>
+
+          <div class="mb-3.5 flex flex-col gap-2">
+            <div class="flex items-center gap-2.5 rounded-lg border border-dashed border-line-2 bg-bg-sub px-3 py-2.5 text-[12.5px] text-fg-3">
+              <input
+                id="wall-turnstile"
+                type="checkbox"
+                class="h-4 w-4 cursor-pointer rounded border-line accent-[var(--acc)]"
+                />
+              <label for="wall-turnstile" class="cursor-pointer text-fg-2">
+                我已完成人机验证（原型占位，真实接入 Cloudflare Turnstile）
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="wallSubmit"
+              type="submit"
+              class="inline-flex h-[38px] items-center justify-center rounded-lg border border-acc/30 bg-acc-soft px-4 text-[13.5px] font-medium text-acc transition-colors hover:border-acc/60 hover:bg-acc-soft/80 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              发布留言
+            </button>
+            <span class="ml-auto font-mono text-[11.5px] text-fg-3">
+              <span id="wallCount">0</span> / 500
+            </span>
+          </div>
+
+          <div id="wallError" class="mt-2.5 hidden text-[12.5px] text-red-500"></div>
+        </form>
+
+        <div class="mb-3 mt-4 flex items-baseline gap-2.5">
+          <h3 class="m-0 text-base font-semibold text-fg">全部留言</h3>
+          <span id="wallTotal" class="font-mono text-xs text-fg-3">0 条</span>
+        </div>
+
+        <div id="wallLoading" class="hidden flex-col gap-3">
+          <div class="h-20 animate-pulse rounded-xl bg-bg-sub"></div>
+          <div class="h-20 animate-pulse rounded-xl bg-bg-sub"></div>
+        </div>
+
+        <div id="wallEmpty" class="hidden rounded-xl border border-dashed border-line-2 bg-bg-sub p-7 text-center text-[13px] text-fg-3">
+          <b class="mb-1 block text-sm font-medium text-fg-2">还没有留言</b>
+          成为第一个留下想法的人吧。
+        </div>
+
+        <div id="wallList" class="flex flex-col gap-3"></div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  type Message = {
+    id: number;
+    author: string;
+    content: string;
+    created_at: string;
+  };
+  let messages: Message[] = [];
+
+  async function loadMessages() {
+    const res = await fetch('/api/messages');
+    if (!res.ok) {
+        messages = [];
+        render();
+        return;
+    }
+    messages = await res.json();
+    render();
+  }
+
+  const form = document.getElementById('wallForm') as HTMLFormElement;
+  const nameInput = document.getElementById('wall-name') as HTMLInputElement;
+  const contentInput = document.getElementById('wall-content') as HTMLTextAreaElement;
+  const countEl = document.getElementById('wallCount') as HTMLElement;
+  const listEl = document.getElementById('wallList') as HTMLElement;
+  const emptyEl = document.getElementById('wallEmpty') as HTMLElement;
+  const totalEl = document.getElementById('wallTotal') as HTMLElement;
+  const errorEl = document.getElementById('wallError') as HTMLElement;
+  const submitBtn = document.getElementById('wallSubmit') as HTMLButtonElement;
+  const turnstileEl = document.getElementById('wall-turnstile') as HTMLInputElement;
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]!));
+
+  const render = () => {
+    totalEl.textContent = `${messages.length} 条`;
+    if (messages.length === 0) {
+      emptyEl.classList.remove('hidden');
+      listEl.innerHTML = '';
+      return;
+    }
+    emptyEl.classList.add('hidden');
+    listEl.innerHTML = messages
+      .map(
+        (m) => `
+        <div class="rounded-xl border border-line bg-elev px-4 py-4 shadow-sm">
+          <div class="mb-2 flex items-center gap-2.5">
+            <div class="grid h-7 w-7 place-items-center rounded-full bg-acc-soft font-mono text-[11px] font-semibold text-acc">
+              ${esc((m.author || '匿').slice(0, 1).toUpperCase())}
+            </div>
+            <div class="text-[13.5px] font-medium text-fg">${esc(m.author || '匿名访客')}</div>
+            <div class="ml-auto font-mono text-[11.5px] text-fg-3">${esc(m.created_at)}</div>
+          </div>
+          <div class="whitespace-pre-wrap break-words text-sm leading-relaxed text-fg-2">${esc(m.content)}</div>
+        </div>
+      `
+      )
+      .join('');
+  };
+
+  render();
+
+  contentInput.addEventListener('input', () => {
+    countEl.textContent = String(contentInput.value.length);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorEl.classList.add('hidden');
+
+    const content = contentInput.value.trim();
+    if (!content) {
+        errorEl.textContent = '内容不能为空';
+        errorEl.classList.remove('hidden');
+        return;
+    }
+    if (!turnstileEl.checked) {
+        errorEl.textContent = '请先完成人机验证（原型占位）';
+        errorEl.classList.remove('hidden');
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '发布中…';
+
+    const res = await fetch('/api/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+        author: nameInput.value.trim(),
+        content,
+        }),
+    });
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = '发布留言';
+
+    if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        errorEl.textContent = data.error || '发布失败，请稍后再试';
+        errorEl.classList.remove('hidden');
+        return;
+    }
+
+    contentInput.value = '';
+    countEl.textContent = '0';
+    await loadMessages();
+  });
+  loadMessages();
+</script>

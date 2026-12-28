@@ -3,7 +3,7 @@ import '@/styles/global.css';
 
 interface Props {
   title: string;
-  active?: 'home' | 'blog' | 'docs' | 'projects';
+  active?: 'home' | 'blog' | 'docs' | 'projects' | 'wall';
 }
 
 const { title, active = 'home' } = Astro.props;
@@ -13,6 +13,7 @@ const navItems = [
   { key: 'blog', label: '博客', href: '/blog' },
   { key: 'docs', label: '文档', href: '/docs' },
   { key: 'projects', label: '项目', href: '/projects' },
+  { key: 'wall', label: '留言', href: '/wall' },
 ];
 
 declare global {

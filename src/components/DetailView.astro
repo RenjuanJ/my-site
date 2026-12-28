@@ -1,5 +1,8 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import CommentSection from './CommentSection.astro';
+
+const target = Astro.url.pathname.replace(/^\/|\/$/g, '');
 
 interface Props {
   type: 'blog' | 'docs';
@@ -60,5 +63,6 @@ const Content = content;
         ))}
       </aside>
     </div>
+    <CommentSection target={target} />
   </div>
 </Layout>
