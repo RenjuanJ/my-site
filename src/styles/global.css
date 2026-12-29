@@ -182,6 +182,7 @@ pagefind-modal {
   --pf-hover: var(--bg-sub);
   --pf-mark: var(--acc);
 }
+
 input[type="checkbox"] {
   accent-color: var(--acc);
 }

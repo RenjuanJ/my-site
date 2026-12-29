@@ -46,19 +46,6 @@ import Layout from '@/layouts/Layout.astro';
             ></textarea>
           </div>
 
-          <div class="mb-3.5 flex flex-col gap-2">
-            <div class="flex items-center gap-2.5 rounded-lg border border-dashed border-line-2 bg-bg-sub px-3 py-2.5 text-[12.5px] text-fg-3">
-              <input
-                id="wall-turnstile"
-                type="checkbox"
-                class="h-4 w-4 cursor-pointer rounded border-line accent-[var(--acc)]"
-                />
-              <label for="wall-turnstile" class="cursor-pointer text-fg-2">
-                我已完成人机验证（原型占位，真实接入 Cloudflare Turnstile）
-              </label>
-            </div>
-          </div>
-
           <div class="flex flex-wrap items-center gap-3">
             <button
               id="wallSubmit"
@@ -125,7 +112,6 @@ import Layout from '@/layouts/Layout.astro';
   const totalEl = document.getElementById('wallTotal') as HTMLElement;
   const errorEl = document.getElementById('wallError') as HTMLElement;
   const submitBtn = document.getElementById('wallSubmit') as HTMLButtonElement;
-  const turnstileEl = document.getElementById('wall-turnstile') as HTMLInputElement;
 
   const esc = (s: string) =>
     s.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]!));
@@ -172,11 +158,6 @@ import Layout from '@/layouts/Layout.astro';
         errorEl.classList.remove('hidden');
         return;
     }
-    if (!turnstileEl.checked) {
-        errorEl.textContent = '请先完成人机验证（原型占位）';
-        errorEl.classList.remove('hidden');
-        return;
-    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = '发布中…';
@@ -185,8 +166,8 @@ import Layout from '@/layouts/Layout.astro';
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-        author: nameInput.value.trim(),
-        content,
+            author: nameInput.value.trim(),
+            content,
         }),
     });
 
@@ -199,7 +180,6 @@ import Layout from '@/layouts/Layout.astro';
         errorEl.classList.remove('hidden');
         return;
     }
-
     contentInput.value = '';
     countEl.textContent = '0';
     await loadMessages();

@@ -39,15 +39,6 @@ const { target } = Astro.props;
       ></textarea>
     </div>
 
-    <div class="mb-3.5 flex flex-col gap-2">
-      <div class="flex items-center gap-2.5 rounded-lg border border-dashed border-line-2 bg-bg-sub px-3 py-2.5 text-[12.5px] text-fg-3">
-        <input id="comment-turnstile" type="checkbox" class="h-4 w-4 cursor-pointer rounded border-line accent-[var(--acc)]" />
-        <label for="comment-turnstile" class="cursor-pointer text-fg-2">
-          我已完成人机验证（原型占位，真实接入 Cloudflare Turnstile）
-        </label>
-      </div>
-    </div>
-
     <div class="flex flex-wrap items-center gap-3">
       <button
         id="commentSubmit"
@@ -93,7 +84,6 @@ const { target } = Astro.props;
   const totalEl = document.getElementById('commentTotal') as HTMLElement;
   const errorEl = document.getElementById('commentError') as HTMLElement;
   const submitBtn = document.getElementById('commentSubmit') as HTMLButtonElement;
-  const turnstileEl = document.getElementById('comment-turnstile') as HTMLInputElement;
 
   const esc = (s: string) =>
     s.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]!));
@@ -156,11 +146,6 @@ const { target } = Astro.props;
       errorEl.classList.remove('hidden');
       return;
     }
-    if (!turnstileEl.checked) {
-      errorEl.textContent = '请先完成人机验证（原型占位）';
-      errorEl.classList.remove('hidden');
-      return;
-    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = '发表中…';
@@ -171,7 +156,7 @@ const { target } = Astro.props;
       body: JSON.stringify({
         target,
         author: nameInput.value.trim(),
-        content,
+        content
       }),
     });
 
@@ -188,6 +173,5 @@ const { target } = Astro.props;
     contentInput.value = '';
     countEl.textContent = '0';
     await loadComments();
-    
   });
 </script>
