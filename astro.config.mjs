@@ -4,7 +4,13 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://renjuan.top',
   vite: {
-    plugins: [tailwindcss()]
-  }
+    plugins: [tailwindcss()],
+    server: {
+      proxy: {
+        '/api': 'http://127.0.0.1:8080',
+      },
+    },
+  },
 });
